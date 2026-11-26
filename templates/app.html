@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#123b70">
+
+    <title>GearFlow | Tecnologia e Eletrônicos</title>
+<script>
+    try {
+        const theme = localStorage.getItem('gearflow-theme');
+
+        document.documentElement.setAttribute(
+            'data-theme',
+            theme === 'dark' ? 'dark' : 'light'
+        );
+    } catch (error) {
+        document.documentElement.setAttribute(
+            'data-theme',
+            'light'
+        );
+    }
+</script>
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+</head>
+
+<body class="{{ 'store-mode' if u.role == 'cliente' else 'management-mode' }}">
+
+
+    {% if u.role == 'cliente' %}
+
+    <!-- LOJA VIRTUAL DO CLIENTE -->
+
+    <div class="store-layout">
+
+        <!-- BARRA SUPERIOR -->
+
+        <div class="store-topbar">
+
+            <span>
+                GearFlow | Sua loja de tecnologia
+            </span>
+
+            <span>
+                Eletrônicos, acessórios e periféricos
+            </span>
+
+        </div>
+
+
+        <!-- CABEÇALHO PRINCIPAL -->
+
+        <header class="store-header">
+
+            <div class="store-header-inner">
+
+                <a class="store-logo"
+                   href="#"
+                   onclick="go('Início'); return false;">
+
+                    ◈ Gear<span>Flow</span>
+
+                </a>
+
+
+                <!-- PESQUISA -->
+
+                <form class="store-search"
+                      onsubmit="
+                          event.preventDefault();
+                          const query = this.elements.query.value;
+                          go('Produtos').then(() => {
+                              const search = document.getElementById('search');
+                              if (search) {
+                                  search.value = query;
+                                  filter();
+                              }
+                          });
+                      ">
+
+                    <input
+                        type="search"
+                        name="query"
+                        placeholder="O que você está procurando?"
+                        aria-label="Pesquisar produtos"
+                    >
+
+                    <button type="submit">
+                        Pesquisar
+                    </button>
+
+                </form>
+
+
+                <!-- CONTA DO CLIENTE -->
+
+                <div class="store-account">
+
+                    <button
+                        type="button"
+                        class="account-button"
+                        onclick="go('Perfil')"
+                    >
+
+                        <span class="account-icon">♙</span>
+
+                        <span>
+
+                            <small>Olá,</small>
+
+                            <strong>{{ u.name }}</strong>
+
+                        </span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="header-cart"
+                        onclick="go('Carrinho')"
+                    >
+
+                        🛒 Carrinho
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- MENU DE NAVEGAÇÃO -->
+
+        <div class="store-navigation">
+
+            <nav id="nav"></nav>
+
+            <button
+                id="logout"
+                class="store-logout"
+                type="button"
+            >
+
+                Sair da conta
+
+            </button>
+
+        </div>
+
+
+        <!-- CONTEÚDO DA LOJA -->
+
+        <main class="store-main">
+
+            <article id="content"></article>
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="store-footer">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <h2 class="footer-brand">
+
+                        Gear<span>Flow</span>
+
+                    </h2>
+
+                    <p>
+                        Tecnologia para transformar
+                        o seu dia a dia.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Minha conta</h3>
+
+                    <button onclick="go('Perfil')">
+                        Meu perfil
+                    </button>
+
+                    <button onclick="go('Meus pedidos')">
+                        Meus pedidos
+                    </button>
+
+                    <button onclick="go('Carrinho')">
+                        Meu carrinho
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Explore a loja</h3>
+
+                    <button onclick="go('Produtos')">
+                        Todos os produtos
+                    </button>
+
+                    <button onclick="go('Ofertas')">
+                        Ofertas especiais
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Formas de pagamento</h3>
+
+                    <div class="footer-payments">
+
+                        <span>PIX</span>
+
+                        <span>VISA</span>
+
+                        <span>MASTERCARD</span>
+
+                        <span>BOLETO</span>
+
+                    </div>
+
+                    <p>
+                        Pagamentos em ambiente
+                        de demonstração.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © GearFlow 2026.
+                    Todos os direitos reservados.
+                </p>
+
+                <p>
+                    Sistema Web de Vendas
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- PAINEL ADMINISTRATIVO E VENDEDOR -->
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                ◈ Gear<span>Flow</span>
+
+            </div>
+
+            <small>GESTÃO INTELIGENTE</small>
+
+            <nav id="nav"></nav>
+
+            <button
+                class="exit"
+                id="logout"
+                type="button"
+            >
+
+                Sair da conta
+
+            </button>
+
+        </aside>
+
+
+        <main>
+
+            <header class="management-header">
+
+                <div>
+
+                    <small>
+
+                        ESPAÇO {{ u.role | upper }}
+
+                    </small>
+
+                    <strong>
+
+                        Olá, {{ u.name }}
+
+                    </strong>
+
+                </div>
+
+                <div class="avatar">
+
+                    {{ u.name[0] | upper }}
+
+                </div>
+
+            </header>
+
+
+            <article id="content"></article>
+
+        </main>
+
+    </div>
+
+
+    {% endif %}
+
+
+    <!-- JANELAS DE FORMULÁRIOS -->
+
+    <dialog id="modal">
+
+        <form id="form"></form>
+
+    </dialog>
+
+
+    <!-- NOTIFICAÇÕES -->
+
+    <div id="toast" role="status"></div>
+
+
+    <!-- DADOS DO USUÁRIO -->
+
+    <script>
+
+        const ROLE = {{ u.role | tojson }};
+
+        const CSRF = {{ csrf | tojson }};
+
+    </script>
+
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<script src="/static/js/app.js"></script>
+</body>
+
+</html>

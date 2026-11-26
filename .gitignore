@@ -1,0 +1,27 @@
+# Ambiente virtual
+venv/
+.venv/
+
+# Banco de dados e backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Arquivos confidenciais
+.env
+.env.*
+*.pem
+*.key
+ngrok.yml
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Configurações locais
+.vscode/
+
+# Backups
+BACKUP/
+*.bak

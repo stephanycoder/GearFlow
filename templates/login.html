@@ -1,0 +1,116 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>GearFlow | Login</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="login">
+
+    <aside class="hero">
+
+        <div class="brand">
+            ◈ Gear<span>Flow</span>
+        </div>
+
+        <h1>
+            Controle seu negócio.<br>
+            Venda com confiança.
+        </h1>
+
+        <p>Estoque, vendas e pedidos em um só lugar.</p>
+
+    </aside>
+
+    <main class="login-main">
+
+        <form id="login">
+
+            <small>GEARFLOW / ACESSO SEGURO</small>
+
+            <h1>Bem-vindo!</h1>
+
+            <p>Entre para acessar seu ambiente.</p>
+
+            <label>
+                E-mail
+                <input type="email" name="email" required>
+            </label>
+
+            <label>
+                Senha
+                <input type="password" name="password" required>
+            </label>
+
+            <button type="submit">
+                Entrar no sistema
+            </button>
+
+            <p id="error" role="alert"></p>
+
+            <!-- LINK DE CADASTRO -->
+
+            <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #64748b;">
+
+                Não tem conta?
+
+                <a href="/cadastro"
+                   style="color: #2563eb; font-weight: 700; text-decoration: none;">
+
+                    Se cadastre agora!
+
+                </a>
+
+            </p>
+
+        </form>
+
+    </main>
+
+    <script>
+
+        document.querySelector('form').onsubmit = async e => {
+
+            e.preventDefault();
+
+            try {
+
+                let r = await fetch('/login', {
+
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify(
+                        Object.fromEntries(new FormData(e.target))
+                    )
+
+                });
+
+                let d = await r.json();
+
+                if (!r.ok) throw Error(d.error);
+
+                location.href = '/';
+
+            } catch (e) {
+
+                document.querySelector('#error').textContent = e.message;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
